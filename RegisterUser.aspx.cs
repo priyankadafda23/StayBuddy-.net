@@ -16,7 +16,7 @@ namespace StayBuddy
             if (txtName.Text.Trim() == "" || txtEmail.Text.Trim() == "" || txtPassword.Text == "") { lblMsg.Text = "Please fill all fields."; return; }
             if (txtPassword.Text != txtConfirm.Text) { lblMsg.Text = "Passwords do not match."; return; }
             if (Store.Users.Any(x => x.Email.Equals(txtEmail.Text.Trim(), StringComparison.OrdinalIgnoreCase))) { lblMsg.Text = "Email already registered."; return; }
-            Store.Users.Add(new AppUser { Name = txtName.Text.Trim(), Email = txtEmail.Text.Trim(), Mobile = txtMobile.Text.Trim(), Password = txtPassword.Text, Status = "ACTIVE STUDENT" });
+            Store.Users.Add(new AppUser { Name = txtName.Text.Trim(), Email = txtEmail.Text.Trim(), Mobile = txtMobile.Text.Trim(), Password = txtPassword.Text});
             Response.Redirect("~/Login.aspx");
         }
     }

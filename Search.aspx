@@ -23,9 +23,14 @@ AutoEventWireup="true" CodeBehind="Search.aspx.cs" Inherits="StayBuddy.Search"
         step="500"
         Text="15000"
       ></asp:TextBox>
+        <label>Gender</label
+><asp:RadioButtonList ID="rbGender" runat="server" RepeatLayout="Flow" CssClass="filter-list"
+  ><asp:ListItem Value="Female">Female</asp:ListItem
+  ><asp:ListItem Value="Male">Male</asp:ListItem
+  ><asp:ListItem Value="Co-living">Co-living</asp:ListItem></asp:RadioButtonList
+>
       <label>Room Type</label
       ><asp:CheckBoxList ID="chkTypes" runat="server" RepeatLayout="Flow" CssClass="filter-list"
-        ><asp:ListItem Value="Co-living">Co-Living</asp:ListItem
         ><asp:ListItem Value="Single">Single Bed</asp:ListItem
         ><asp:ListItem Value="Double">Double Sharing</asp:ListItem
         ><asp:ListItem Value="AC">AC Room</asp:ListItem></asp:CheckBoxList

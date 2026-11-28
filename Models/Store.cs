@@ -21,11 +21,10 @@ namespace StayBuddy.Models
 		public string Email { get; set; } 
 		public string Mobile { get; set; } 
 		public string Password { get; set; } 
-		public string Status { get; set; } 
 	}
 	public static class Store
 	{
-        const string Img = "~/Content/images/";
+        const string Img = "~/assets/images/";
 		public static readonly List<Stay> Stays = new List<Stay> {
 			new Stay{
 				Id=1,
@@ -95,39 +94,34 @@ namespace StayBuddy.Models
 		};
 		public static readonly List<AppUser> Users = new List<AppUser> {
 			new AppUser{
-				Name="Darshan Parmar",
+				Name="Tisha",
 				Email="demo@staybuddy.com",
 				Mobile="+91 93127 46912",
-				Password="Demo@123",
-				Status="ACTIVE STUDENT"
+				Password="Demo@123"
 			},
 			new AppUser{
 				Name="Rahul Trivedi",
 				Email="trahu.t@vsak.com",
 				Mobile="+91 9847667393",
-				Password="Pass@123",
-				Status="ACTIVE STUDENT"
+				Password="Pass@123"
 			},
 			new AppUser{
 				Name="Sunil Shah",
 				Email="ijanesuld@gmail.com",
 				Mobile="+91 9662187693",
-				Password="Pass@123",
-				Status="ACTIVE STUDENT"
+				Password="Pass@123"
 			},
 			new AppUser{
 				Name="Rohit Verma",
 				Email="rohit007@gmail.com",
 				Mobile="+91 9864567391",
-				Password="Pass@123",
-				Status="ACTIVE STUDENT"
+				Password="Pass@123"
 			},
 			new AppUser{
 				Name="Riya Bhatt",
 				Email="bhatriya123@gmail.com",
 				Mobile="+91 9864117293",
-				Password="Pass@123",
-				Status="ACTIVE STUDENT"
+				Password="Pass@123"
 			} 
 		};
 		public static readonly AppUser Admin = new AppUser {
