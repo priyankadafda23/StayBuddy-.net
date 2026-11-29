@@ -11,9 +11,7 @@ namespace StayBuddy.Admin
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
-            {
                 BindStays();
-            }
         }
 
         protected void Filter_Changed(object sender, EventArgs e)
@@ -28,14 +26,15 @@ namespace StayBuddy.Admin
 
             if (search != "")
             {
-                stays = stays.Where(stay =>
-                    stay.Name.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0);
+                stays = stays.Where(s =>
+                    s.Name.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    s.Address.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0);
             }
 
             if (ddlCategory.SelectedValue != "")
             {
-                stays = stays.Where(stay =>
-                    stay.Category == ddlCategory.SelectedValue);
+                string cat = ddlCategory.SelectedValue;
+                stays = stays.Where(s => s.Category.Equals(cat, StringComparison.OrdinalIgnoreCase));
             }
 
             rptStays.DataSource = stays.ToList();
@@ -46,8 +45,10 @@ namespace StayBuddy.Admin
         {
             if (e.CommandName == "del")
             {
-                int id = int.Parse((string)e.CommandArgument);
-                Store.Stays.RemoveAll(stay => stay.Id == id);
+                int id;
+                if (int.TryParse((string)e.CommandArgument, out id))
+                    Store.DeleteStay(id);
+
                 BindStays();
             }
         }

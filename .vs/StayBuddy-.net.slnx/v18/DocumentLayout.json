@@ -3,16 +3,7 @@
   "WorkspaceRootPath": "C:\\Users\\priya\\Desktop\\RKU\\Sem5\\Projects\\StayBuddy-.net\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{8F19C8E9-3BB5-4B7B-B8F4-200D0E91F2CD}|StayBuddy-.net.csproj|c:\\users\\priya\\desktop\\rku\\sem5\\projects\\staybuddy-.net\\admin\\admineditprofile.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{8F19C8E9-3BB5-4B7B-B8F4-200D0E91F2CD}|StayBuddy-.net.csproj|solutionrelative:admin\\admineditprofile.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8F19C8E9-3BB5-4B7B-B8F4-200D0E91F2CD}|StayBuddy-.net.csproj|c:\\users\\priya\\desktop\\rku\\sem5\\projects\\staybuddy-.net\\admin\\addstay.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8F19C8E9-3BB5-4B7B-B8F4-200D0E91F2CD}|StayBuddy-.net.csproj|solutionrelative:admin\\addstay.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8F19C8E9-3BB5-4B7B-B8F4-200D0E91F2CD}|StayBuddy-.net.csproj|c:\\users\\priya\\desktop\\rku\\sem5\\projects\\staybuddy-.net\\models\\store.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8F19C8E9-3BB5-4B7B-B8F4-200D0E91F2CD}|StayBuddy-.net.csproj|solutionrelative:models\\store.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_LocalDB__MSSQLLocalDB/C__USERS_PRIYA_DESKTOP_RKU_SEM5_PROJECTS_STAYBUDDY_.NET_APP_DATA_STAYBUDDY.MDF/True/SqlTable/dbo.Users.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,7 +13,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -35,50 +26,15 @@
             {
               "$type": "Bookmark",
               "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
-            }
-          ]
-        },
-        {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 0,
-          "Children": [
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "AdminEditProfile.aspx",
-              "DocumentMoniker": "C:\\Users\\priya\\Desktop\\RKU\\Sem5\\Projects\\StayBuddy-.net\\Admin\\AdminEditProfile.aspx",
-              "RelativeDocumentMoniker": "Admin\\AdminEditProfile.aspx",
-              "ToolTip": "C:\\Users\\priya\\Desktop\\RKU\\Sem5\\Projects\\StayBuddy-.net\\Admin\\AdminEditProfile.aspx",
-              "RelativeToolTip": "Admin\\AdminEditProfile.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-11-28T16:38:46.362Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AddStay.aspx.cs",
-              "DocumentMoniker": "C:\\Users\\priya\\Desktop\\RKU\\Sem5\\Projects\\StayBuddy-.net\\Admin\\AddStay.aspx.cs",
-              "RelativeDocumentMoniker": "Admin\\AddStay.aspx.cs",
-              "ToolTip": "C:\\Users\\priya\\Desktop\\RKU\\Sem5\\Projects\\StayBuddy-.net\\Admin\\AddStay.aspx.cs",
-              "RelativeToolTip": "Admin\\AddStay.aspx.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T16:38:20.324Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Store.cs",
-              "DocumentMoniker": "C:\\Users\\priya\\Desktop\\RKU\\Sem5\\Projects\\StayBuddy-.net\\Models\\Store.cs",
-              "RelativeDocumentMoniker": "Models\\Store.cs",
-              "ToolTip": "C:\\Users\\priya\\Desktop\\RKU\\Sem5\\Projects\\StayBuddy-.net\\Models\\Store.cs",
-              "RelativeToolTip": "Models\\Store.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKgAAAACAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T15:57:12.906Z",
+              "Title": "dbo.Users [Data]",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_LocalDB__MSSQLLocalDB/C__USERS_PRIYA_DESKTOP_RKU_SEM5_PROJECTS_STAYBUDDY_.NET_APP_DATA_STAYBUDDY.MDF/True/SqlTable/dbo.Users.sql",
+              "ToolTip": "dbo.Users [Data]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-11-29T09:06:52.449Z",
               "EditorCaption": ""
             }
           ]

@@ -15,6 +15,16 @@ namespace StayBuddy.Admin
     {
 
         /// <summary>
+        /// litHeading control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Literal litHeading;
+
+        /// <summary>
+        /// ddlCategory control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.DropDownList ddlCategory;
+
+        /// <summary>
         /// txtName control.
         /// </summary>
         /// <remarks>

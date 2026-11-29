@@ -1,22 +1,44 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 using StayBuddy.Models;
 
 namespace StayBuddy
 {
-    public partial class Register : System.Web.UI.Page
+    public partial class Register : Page
     {
         protected void btnRegister_Click(object sender, EventArgs e)
         {
-            if (txtName.Text.Trim() == "" || txtEmail.Text.Trim() == "" || txtPassword.Text == "") { lblMsg.Text = "Please fill all fields."; return; }
-            if (txtPassword.Text != txtConfirm.Text) { lblMsg.Text = "Passwords do not match."; return; }
-            if (Store.Users.Any(x => x.Email.Equals(txtEmail.Text.Trim(), StringComparison.OrdinalIgnoreCase))) { lblMsg.Text = "Email already registered."; return; }
-            Store.Users.Add(new AppUser { Name = txtName.Text.Trim(), Email = txtEmail.Text.Trim(), Mobile = txtMobile.Text.Trim(), Password = txtPassword.Text});
+            string name = txtName.Text.Trim();
+            string email = txtEmail.Text.Trim();
+            string mobile = txtMobile.Text.Trim();
+            string password = txtPassword.Text;
+
+            if (name == "" || email == "" || password == "")
+            {
+                lblMsg.Text = "Please fill all fields.";
+                return;
+            }
+
+            if (password != txtConfirm.Text)
+            {
+                lblMsg.Text = "Passwords do not match.";
+                return;
+            }
+
+            if (Store.UserEmailExists(email))
+            {
+                lblMsg.Text = "Email already registered.";
+                return;
+            }
+
+            Store.AddUser(new AppUser
+            {
+                Name = name,
+                Email = email,
+                Mobile = mobile,
+                Password = password
+            });
+
             Response.Redirect("~/Login.aspx");
         }
     }

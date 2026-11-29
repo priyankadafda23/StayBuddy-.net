@@ -7,12 +7,12 @@ Inherits="StayBuddy.ResetPassword" %>
       <div class="ic">&#9794;</div>
       <h2 class="c">Create New Password</h2>
       <small class="muted c">Reset your password</small>
-      <label>Current Password</label
+      <label>Email</label
       ><asp:TextBox
-        ID="txtCurrent"
+        ID="txtEmail"
         runat="server"
-        TextMode="Password"
-        placeholder="Enter your current password"
+        TextMode="Email"
+        placeholder="Enter your registered email"
       ></asp:TextBox>
       <label>New Password</label
       ><asp:TextBox

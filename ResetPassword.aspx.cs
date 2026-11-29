@@ -1,28 +1,55 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 using StayBuddy.Models;
 
 namespace StayBuddy
 {
-    public partial class ResetPassword : System.Web.UI.Page
+    public partial class ResetPassword : Page
     {
         bool IsAdmin { get { return Request.QueryString["admin"] == "1"; } }
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (IsAdmin) lnkBack.NavigateUrl = "~/Admin/AdminLogin.aspx";
+            if (IsAdmin)
+                lnkBack.NavigateUrl = "~/Admin/AdminLogin.aspx";
         }
+
         protected void btnReset_Click(object sender, EventArgs e)
         {
-            if (txtNew.Text.Length < 6) { lblMsg.Text = "New password must be at least 6 characters."; return; }
-            AppUser u = IsAdmin ? (Store.Admin.Password == txtCurrent.Text ? Store.Admin : null)
-                                : (Store.CurrentUser != null && Store.CurrentUser.Password == txtCurrent.Text ? Store.CurrentUser : Store.Users.FirstOrDefault(x => x.Password == txtCurrent.Text));
-            if (u == null) { lblMsg.Text = "Current password is incorrect."; return; }
-            u.Password = txtNew.Text; lblMsg.CssClass = "msg ok"; lblMsg.Text = "Password updated. You can log in now.";
+            string email = txtEmail.Text.Trim();
+            if (email == "")
+            {
+                lblMsg.CssClass = "msg";
+                lblMsg.Text = "Please enter your registered email.";
+                return;
+            }
+
+            if (txtNew.Text.Length < 6)
+            {
+                lblMsg.CssClass = "msg";
+                lblMsg.Text = "New password must be at least 6 characters.";
+                return;
+            }
+
+            AppUser u = IsAdmin
+                ? (email.Equals(Store.Admin.Email, StringComparison.OrdinalIgnoreCase) ? Store.Admin : null)
+                : Store.GetUserByEmail(email);
+
+            if (u == null)
+            {
+                lblMsg.CssClass = "msg";
+                lblMsg.Text = "No account found with that email.";
+                return;
+            }
+
+            Store.UpdateUserPassword(u.Id, u.Email, txtNew.Text);
+            if (Store.CurrentUser != null && Store.CurrentUser.Id == u.Id)
+                Store.CurrentUser.Password = txtNew.Text;
+
+            lblMsg.CssClass = "msg ok";
+            lblMsg.Text = "Password updated. You can log in now.";
+            txtEmail.Text = "";
+            txtNew.Text = "";
         }
     }
 }

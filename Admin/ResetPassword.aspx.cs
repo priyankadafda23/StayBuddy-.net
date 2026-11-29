@@ -8,32 +8,39 @@ namespace StayBuddy.Admin
     {
         protected void btnReset_Click(object sender, EventArgs e)
         {
-            string currentPassword = txtCurrentPassword.Text;
+            string email = txtEmail.Text.Trim();
             string newPassword = txtNewPassword.Text;
 
-            if (currentPassword == "" || newPassword == "")
+            if (email == "" || newPassword == "")
             {
-                lblMsg.Text = "Please fill both password fields.";
+                lblMsg.CssClass = "msg";
+                lblMsg.Text = "Please enter email and new password.";
                 return;
             }
 
-            if (currentPassword != Store.Admin.Password)
+            var admin = Store.Admin;
+            if (!email.Equals(admin.Email, StringComparison.OrdinalIgnoreCase))
             {
-                lblMsg.Text = "Current password is incorrect.";
+                lblMsg.CssClass = "msg";
+                lblMsg.Text = "No admin account found with that email.";
                 return;
             }
 
             if (newPassword.Length < 6)
             {
+                lblMsg.CssClass = "msg";
                 lblMsg.Text = "New password must contain at least 6 characters.";
                 return;
             }
 
-            Store.Admin.Password = newPassword;
+            Store.UpdateUserPassword(admin.Id, admin.Email, newPassword);
+            if (Store.CurrentAdmin != null)
+                Store.CurrentAdmin.Password = newPassword;
+
             lblMsg.CssClass = "msg ok";
             lblMsg.Text = "Password reset successfully. You can now login.";
 
-            txtCurrentPassword.Text = "";
+            txtEmail.Text = "";
             txtNewPassword.Text = "";
         }
     }

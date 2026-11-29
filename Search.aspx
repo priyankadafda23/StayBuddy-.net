@@ -19,9 +19,9 @@ AutoEventWireup="true" CodeBehind="Search.aspx.cs" Inherits="StayBuddy.Search"
         runat="server"
         TextMode="Range"
         min="1000"
-        max="15000"
+        max="50000"
         step="500"
-        Text="15000"
+        Text="50000"
       ></asp:TextBox>
         <label>Gender</label
 ><asp:RadioButtonList ID="rbGender" runat="server" RepeatLayout="Flow" CssClass="filter-list"

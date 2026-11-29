@@ -24,12 +24,12 @@
             <h1>Create New Password</h1>
             <p class="reset-subtitle">Reset your password</p>
 
-            <label for="txtCurrentPassword">Current Password</label>
+            <label for="txtEmail">Email</label>
             <asp:TextBox
-                ID="txtCurrentPassword"
+                ID="txtEmail"
                 runat="server"
-                TextMode="Password"
-                placeholder="Enter your current password">
+                TextMode="Email"
+                placeholder="Enter your admin email">
             </asp:TextBox>
 
             <label for="txtNewPassword">New Password</label>

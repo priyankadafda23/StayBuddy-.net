@@ -13,7 +13,8 @@ namespace StayBuddy
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            Bind();
+            if (!IsPostBack)
+                Bind();
         }
 
         protected void btnApply_Click(object sender, EventArgs e)

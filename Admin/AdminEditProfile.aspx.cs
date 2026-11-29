@@ -8,13 +8,9 @@ namespace StayBuddy.Admin
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (IsPostBack)
-            {
-                return;
-            }
+            if (IsPostBack) return;
 
             var admin = Store.CurrentAdmin;
-
             if (admin == null)
             {
                 Response.Redirect("~/Admin/AdminLogin.aspx");
@@ -29,16 +25,29 @@ namespace StayBuddy.Admin
         protected void btnSave_Click(object sender, EventArgs e)
         {
             var admin = Store.CurrentAdmin;
-
             if (admin == null)
             {
                 Response.Redirect("~/Admin/AdminLogin.aspx");
                 return;
             }
 
-            admin.Name = txtName.Text.Trim();
-            admin.Email = txtEmail.Text.Trim();
-            admin.Mobile = txtMobile.Text.Trim();
+            string name = txtName.Text.Trim();
+            string email = txtEmail.Text.Trim();
+            string mobile = txtMobile.Text.Trim();
+
+            if (name == "" || email == "")
+            {
+                lblMsg.Text = "Name and email are required.";
+                return;
+            }
+
+            string originalEmail = admin.Email;
+            admin.Name = name;
+            admin.Email = email;
+            admin.Mobile = mobile;
+
+            Store.UpdateUserProfile(admin, originalEmail);
+            Session["Admin"] = admin;
 
             lblMsg.Text = "Profile updated successfully.";
         }
